@@ -1,0 +1,26 @@
+[
+  {
+    "id": "c1",
+    "name": "Alice Johnson",
+    "email": "alice@gmail.com",
+    "phone": "555-0192",
+    "loyaltyPoints": 132,
+    "tier": "Silver"
+  },
+  {
+    "id": "c2",
+    "name": "Charlie Brown",
+    "email": "charlie@gmail.com",
+    "phone": "555-0143",
+    "loyaltyPoints": 450,
+    "tier": "Gold"
+  },
+  {
+    "id": "c3",
+    "name": "David Smith",
+    "email": "david@gmail.com",
+    "phone": "555-0187",
+    "loyaltyPoints": 20,
+    "tier": "Bronze"
+  }
+]

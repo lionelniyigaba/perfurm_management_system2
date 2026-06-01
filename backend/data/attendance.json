@@ -1,0 +1,56 @@
+[
+  {
+    "id": "a1",
+    "employeeId": "u2",
+    "employeeName": "Jane Doe",
+    "date": "2026-05-28",
+    "clockIn": "08:52:00",
+    "clockOut": "17:05:00",
+    "status": "Present"
+  },
+  {
+    "id": "a2",
+    "employeeId": "u3",
+    "employeeName": "John Smith",
+    "date": "2026-05-28",
+    "clockIn": "08:58:00",
+    "clockOut": "17:00:00",
+    "status": "Present"
+  },
+  {
+    "id": "a3",
+    "employeeId": "u4",
+    "employeeName": "Bob Jones",
+    "date": "2026-05-28",
+    "clockIn": "07:45:00",
+    "clockOut": "16:30:00",
+    "status": "Present"
+  },
+  {
+    "id": "a4",
+    "employeeId": "u2",
+    "employeeName": "Jane Doe",
+    "date": "2026-05-29",
+    "clockIn": "08:48:00",
+    "clockOut": "12:53:51",
+    "status": "Present"
+  },
+  {
+    "id": "a5",
+    "employeeId": "u3",
+    "employeeName": "John Smith",
+    "date": "2026-05-29",
+    "clockIn": "08:55:00",
+    "clockOut": null,
+    "status": "Present"
+  },
+  {
+    "id": "a6",
+    "employeeId": "u4",
+    "employeeName": "Bob Jones",
+    "date": "2026-05-29",
+    "clockIn": "07:50:00",
+    "clockOut": null,
+    "status": "Present"
+  }
+]

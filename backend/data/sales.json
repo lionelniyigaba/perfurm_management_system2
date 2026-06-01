@@ -1,0 +1,101 @@
+[
+  {
+    "id": "s1",
+    "invoiceNumber": "INV-2026-0001",
+    "date": "2026-05-10T14:30:00.000Z",
+    "cashierId": "u3",
+    "cashierName": "John Smith",
+    "customerId": "c1",
+    "customerName": "Alice Johnson",
+    "items": [
+      {
+        "id": "p1",
+        "name": "Chanel No. 5",
+        "quantity": 1,
+        "price": 150,
+        "total": 150
+      },
+      {
+        "id": "p4",
+        "name": "Sandalwood Essence",
+        "quantity": 2,
+        "price": 45,
+        "total": 90
+      }
+    ],
+    "subtotal": 240,
+    "discount": 10,
+    "tax": 18.4,
+    "totalAmount": 248.4,
+    "paymentMethod": "Cash"
+  },
+  {
+    "id": "s2",
+    "invoiceNumber": "INV-2026-0002",
+    "date": "2026-05-20T10:15:00.000Z",
+    "cashierId": "u3",
+    "cashierName": "John Smith",
+    "customerId": "c2",
+    "customerName": "Charlie Brown",
+    "items": [
+      {
+        "id": "p3",
+        "name": "Dior Sauvage",
+        "quantity": 2,
+        "price": 120,
+        "total": 240
+      }
+    ],
+    "subtotal": 240,
+    "discount": 24,
+    "tax": 17.28,
+    "totalAmount": 233.28,
+    "paymentMethod": "Card"
+  },
+  {
+    "id": "s3",
+    "invoiceNumber": "INV-2026-05-28-01",
+    "date": "2026-05-28T16:45:00.000Z",
+    "cashierId": "u3",
+    "cashierName": "John Smith",
+    "customerId": "c3",
+    "customerName": "David Smith",
+    "items": [
+      {
+        "id": "p2",
+        "name": "Bleu de Chanel",
+        "quantity": 1,
+        "price": 135,
+        "total": 135
+      }
+    ],
+    "subtotal": 135,
+    "discount": 0,
+    "tax": 10.8,
+    "totalAmount": 145.8,
+    "paymentMethod": "Mobile Money"
+  },
+  {
+    "id": "s1780084253848",
+    "invoiceNumber": "INV-2026-3848",
+    "date": "2026-05-29T19:50:53.849Z",
+    "items": [
+      {
+        "id": "p3",
+        "name": "Dior Sauvage",
+        "quantity": 1,
+        "price": 120,
+        "total": 120
+      }
+    ],
+    "cashierId": "u1",
+    "cashierName": "System Admin",
+    "customerId": "c1",
+    "customerName": "Alice Johnson",
+    "subtotal": 120,
+    "discount": 6,
+    "tax": 9.120000000000001,
+    "totalAmount": 123.12,
+    "paymentMethod": "Cash"
+  }
+]

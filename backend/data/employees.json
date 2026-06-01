@@ -1,0 +1,35 @@
+[
+  {
+    "id": "u2",
+    "name": "Jane Doe",
+    "email": "manager@aroma.com",
+    "role": "manager",
+    "hireDate": "2024-01-15",
+    "status": "Active"
+  },
+  {
+    "id": "u3",
+    "name": "John Smith",
+    "email": "cashier@aroma.com",
+    "role": "cashier",
+    "hireDate": "2024-06-01",
+    "status": "Active"
+  },
+  {
+    "id": "u4",
+    "name": "Bob Jones",
+    "email": "storekeeper@aroma.com",
+    "role": "storekeeper",
+    "hireDate": "2024-08-22",
+    "status": "Active"
+  },
+  {
+    "id": "u1780084368557",
+    "hireDate": "2026-05-29",
+    "status": "Active",
+    "name": "NIYIGABA Lionel",
+    "email": "lionelniyigaba@gmail.com",
+    "role": "cashier",
+    "password": "202020"
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": "u1",
+    "name": "System Admin",
+    "email": "admin@aroma.com",
+    "password": "admin123",
+    "role": "admin"
+  },
+  {
+    "id": "u2",
+    "name": "Jane Doe (Manager)",
+    "email": "manager@aroma.com",
+    "password": "manager123",
+    "role": "manager"
+  },
+  {
+    "id": "u3",
+    "name": "John Smith (Cashier)",
+    "email": "cashier@aroma.com",
+    "password": "cashier123",
+    "role": "cashier"
+  },
+  {
+    "id": "u4",
+    "name": "Bob Jones (Storekeeper)",
+    "email": "storekeeper@aroma.com",
+    "password": "storekeeper123",
+    "role": "storekeeper"
+  },
+  {
+    "id": "u1780084368557",
+    "name": "NIYIGABA Lionel",
+    "email": "lionelniyigaba@gmail.com",
+    "password": "202020",
+    "role": "cashier"
+  }
+]

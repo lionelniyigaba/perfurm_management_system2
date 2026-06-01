@@ -1,0 +1,62 @@
+[
+  {
+    "id": "p1",
+    "name": "Chanel No. 5",
+    "brand": "Chanel",
+    "category": "Perfume",
+    "quantity": 24,
+    "price": 150,
+    "supplier": "Luxury Fragrances Ltd",
+    "expiryDate": "2027-12-31"
+  },
+  {
+    "id": "p2",
+    "name": "Bleu de Chanel",
+    "brand": "Chanel",
+    "category": "Perfume",
+    "quantity": 5,
+    "price": 135,
+    "supplier": "Luxury Fragrances Ltd",
+    "expiryDate": "2028-06-15"
+  },
+  {
+    "id": "p3",
+    "name": "Dior Sauvage",
+    "brand": "Dior",
+    "category": "Perfume",
+    "quantity": 17,
+    "price": 120,
+    "supplier": "Dior Distributors",
+    "expiryDate": "2027-08-20"
+  },
+  {
+    "id": "p4",
+    "name": "Sandalwood Essence",
+    "brand": "Aroma Pure",
+    "category": "Fragrance Oil",
+    "quantity": 3,
+    "price": 45,
+    "supplier": "Natural Oils Co.",
+    "expiryDate": "2026-06-10"
+  },
+  {
+    "id": "p5",
+    "name": "Rose Petals Mist",
+    "brand": "Aroma Pure",
+    "category": "Body Spray",
+    "quantity": 40,
+    "price": 25,
+    "supplier": "Natural Oils Co.",
+    "expiryDate": "2025-10-01"
+  },
+  {
+    "id": "p6",
+    "name": "Jasmine Dream",
+    "brand": "Fragrance World",
+    "category": "Perfume",
+    "quantity": 0,
+    "price": 85,
+    "supplier": "Fragrance Dist Co",
+    "expiryDate": "2027-03-15"
+  }
+]

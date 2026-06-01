@@ -1,0 +1,520 @@
+import fs from 'fs';
+import path from 'path';
+import mongoose from 'mongoose';
+import { fileURLToPath } from 'url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
+const DATA_DIR = path.join(__dirname, '..', 'data');
+if (!fs.existsSync(DATA_DIR)) {
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
+// Pre-seeded Mock Data
+const DEFAULT_USERS = [
+  { id: "u1", name: "System Admin", email: "admin@aroma.com", password: "admin123", role: "admin" },
+  { id: "u2", name: "Jane Doe (Manager)", email: "manager@aroma.com", password: "manager123", role: "manager" },
+  { id: "u3", name: "John Smith (Cashier)", email: "cashier@aroma.com", password: "cashier123", role: "cashier" },
+  { id: "u4", name: "Bob Jones (Storekeeper)", email: "storekeeper@aroma.com", password: "storekeeper123", role: "storekeeper" }
+];
+
+const DEFAULT_PRODUCTS = [
+  { id: "p1", name: "Chanel No. 5", brand: "Chanel", category: "Perfume", quantity: 24, price: 150.00, supplier: "Luxury Fragrances Ltd", expiryDate: "2027-12-31" },
+  { id: "p2", name: "Bleu de Chanel", brand: "Chanel", category: "Perfume", quantity: 5, price: 135.00, supplier: "Luxury Fragrances Ltd", expiryDate: "2028-06-15" },
+  { id: "p3", name: "Dior Sauvage", brand: "Dior", category: "Perfume", quantity: 18, price: 120.00, supplier: "Dior Distributors", expiryDate: "2027-08-20" },
+  { id: "p4", name: "Sandalwood Essence", brand: "Aroma Pure", category: "Fragrance Oil", quantity: 3, price: 45.00, supplier: "Natural Oils Co.", expiryDate: "2026-06-10" },
+  { id: "p5", name: "Rose Petals Mist", brand: "Aroma Pure", category: "Body Spray", quantity: 40, price: 25.00, supplier: "Natural Oils Co.", expiryDate: "2025-10-01" },
+  { id: "p6", name: "Jasmine Dream", brand: "Fragrance World", category: "Perfume", quantity: 0, price: 85.00, supplier: "Fragrance Dist Co", expiryDate: "2027-03-15" } // out of stock
+];
+
+const DEFAULT_CUSTOMERS = [
+  { id: "c1", name: "Alice Johnson", email: "alice@gmail.com", phone: "555-0192", loyaltyPoints: 120, tier: "Silver" },
+  { id: "c2", name: "Charlie Brown", email: "charlie@gmail.com", phone: "555-0143", loyaltyPoints: 450, tier: "Gold" },
+  { id: "c3", name: "David Smith", email: "david@gmail.com", phone: "555-0187", loyaltyPoints: 20, tier: "Bronze" }
+];
+
+const DEFAULT_EMPLOYEES = [
+  { id: "u2", name: "Jane Doe", email: "manager@aroma.com", role: "manager", hireDate: "2024-01-15", status: "Active" },
+  { id: "u3", name: "John Smith", email: "cashier@aroma.com", role: "cashier", hireDate: "2024-06-01", status: "Active" },
+  { id: "u4", name: "Bob Jones", email: "storekeeper@aroma.com", role: "storekeeper", hireDate: "2024-08-22", status: "Active" }
+];
+
+const DEFAULT_SALES = [
+  {
+    id: "s1",
+    invoiceNumber: "INV-2026-0001",
+    date: "2026-05-10T14:30:00.000Z",
+    cashierId: "u3",
+    cashierName: "John Smith",
+    customerId: "c1",
+    customerName: "Alice Johnson",
+    items: [
+      { id: "p1", name: "Chanel No. 5", quantity: 1, price: 150.00, total: 150.00 },
+      { id: "p4", name: "Sandalwood Essence", quantity: 2, price: 45.00, total: 90.00 }
+    ],
+    subtotal: 240.00,
+    discount: 10.00,
+    tax: 18.40, // 8% of 230
+    totalAmount: 248.40,
+    paymentMethod: "Cash"
+  },
+  {
+    id: "s2",
+    invoiceNumber: "INV-2026-0002",
+    date: "2026-05-20T10:15:00.000Z",
+    cashierId: "u3",
+    cashierName: "John Smith",
+    customerId: "c2",
+    customerName: "Charlie Brown",
+    items: [
+      { id: "p3", name: "Dior Sauvage", quantity: 2, price: 120.00, total: 240.00 }
+    ],
+    subtotal: 240.00,
+    discount: 24.00, // 10% loyalty discount
+    tax: 17.28,
+    totalAmount: 233.28,
+    paymentMethod: "Card"
+  },
+  {
+    id: "s3",
+    invoiceNumber: "INV-2026-05-28-01",
+    date: "2026-05-28T16:45:00.000Z",
+    cashierId: "u3",
+    cashierName: "John Smith",
+    customerId: "c3",
+    customerName: "David Smith",
+    items: [
+      { id: "p2", name: "Bleu de Chanel", quantity: 1, price: 135.00, total: 135.00 }
+    ],
+    subtotal: 135.00,
+    discount: 0,
+    tax: 10.80,
+    totalAmount: 145.80,
+    paymentMethod: "Mobile Money"
+  }
+];
+
+const DEFAULT_ATTENDANCE = [
+  { id: "a1", employeeId: "u2", employeeName: "Jane Doe", date: "2026-05-28", clockIn: "08:52:00", clockOut: "17:05:00", status: "Present" },
+  { id: "a2", employeeId: "u3", employeeName: "John Smith", date: "2026-05-28", clockIn: "08:58:00", clockOut: "17:00:00", status: "Present" },
+  { id: "a3", employeeId: "u4", employeeName: "Bob Jones", date: "2026-05-28", clockIn: "07:45:00", clockOut: "16:30:00", status: "Present" },
+  { id: "a4", employeeId: "u2", employeeName: "Jane Doe", date: "2026-05-29", clockIn: "08:48:00", clockOut: null, status: "Present" },
+  { id: "a5", employeeId: "u3", employeeName: "John Smith", date: "2026-05-29", clockIn: "08:55:00", clockOut: null, status: "Present" },
+  { id: "a6", employeeId: "u4", employeeName: "Bob Jones", date: "2026-05-29", clockIn: "07:50:00", clockOut: null, status: "Present" }
+];
+
+const DEFAULT_INVENTORY_LOGS = [
+  { id: "l1", productId: "p1", productName: "Chanel No. 5", type: "Stock-In", quantity: 10, reason: "New delivery from supplier", date: "2026-05-15T09:00:00.000Z", user: "Bob Jones" },
+  { id: "l2", productId: "p1", productName: "Chanel No. 5", type: "Stock-Out", quantity: 1, reason: "Customer Sale INV-2026-0001", date: "2026-05-10T14:30:00.000Z", user: "John Smith" },
+  { id: "l3", productId: "p4", productName: "Sandalwood Essence", type: "Stock-Out", quantity: 2, reason: "Customer Sale INV-2026-0001", date: "2026-05-10T14:30:00.000Z", user: "John Smith" },
+  { id: "l4", productId: "p3", productName: "Dior Sauvage", type: "Stock-Out", quantity: 2, reason: "Customer Sale INV-2026-0002", date: "2026-05-20T10:15:00.000Z", user: "John Smith" },
+  { id: "l5", productId: "p2", productName: "Bleu de Chanel", type: "Stock-Out", quantity: 1, reason: "Customer Sale INV-2026-05-28-01", date: "2026-05-28T16:45:00.000Z", user: "John Smith" }
+];
+
+// Helper to check MongoDB connection status
+let isMongoConnected = false;
+
+// Attempt MongoDB Connection
+export const initDB = async (mongoUri) => {
+  if (!mongoUri) {
+    console.log("No MongoDB URI provided. Using JSON File Database fallback.");
+    initializeJsonData();
+    return false;
+  }
+  
+  try {
+    mongoose.set('strictQuery', false);
+    await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 3000 });
+    isMongoConnected = true;
+    console.log("Successfully connected to MongoDB!");
+    // Sync JSON seeding data to MongoDB if MongoDB collections are empty
+    await seedMongoDb();
+    return true;
+  } catch (error) {
+    console.error("MongoDB Connection Failed:", error.message);
+    console.log("Falling back to JSON File Database.");
+    initializeJsonData();
+    return false;
+  }
+};
+
+// JSON Database Helper functions
+const getJsonFilePath = (collection) => path.join(DATA_DIR, `${collection}.json`);
+
+const readJson = (collection, defaultValue) => {
+  const file = getJsonFilePath(collection);
+  if (!fs.existsSync(file)) {
+    fs.writeFileSync(file, JSON.stringify(defaultValue, null, 2), 'utf-8');
+    return defaultValue;
+  }
+  try {
+    return JSON.parse(fs.readFileSync(file, 'utf-8'));
+  } catch (e) {
+    console.error(`Error reading ${collection}.json, resetting:`, e);
+    fs.writeFileSync(file, JSON.stringify(defaultValue, null, 2), 'utf-8');
+    return defaultValue;
+  }
+};
+
+const writeJson = (collection, data) => {
+  const file = getJsonFilePath(collection);
+  fs.writeFileSync(file, JSON.stringify(data, null, 2), 'utf-8');
+};
+
+const initializeJsonData = () => {
+  readJson('users', DEFAULT_USERS);
+  readJson('products', DEFAULT_PRODUCTS);
+  readJson('customers', DEFAULT_CUSTOMERS);
+  readJson('employees', DEFAULT_EMPLOYEES);
+  readJson('sales', DEFAULT_SALES);
+  readJson('attendance', DEFAULT_ATTENDANCE);
+  readJson('inventory_logs', DEFAULT_INVENTORY_LOGS);
+  console.log("JSON Database seeded and ready.");
+};
+
+// Mongo Schemas
+const UserSchema = new mongoose.Schema({
+  id: String, name: String, email: { type: String, unique: true }, password: String, role: String
+});
+const ProductSchema = new mongoose.Schema({
+  id: String, name: String, brand: String, category: String, quantity: Number, price: Number, supplier: String, expiryDate: String
+});
+const CustomerSchema = new mongoose.Schema({
+  id: String, name: String, email: String, phone: String, loyaltyPoints: Number, tier: String
+});
+const EmployeeSchema = new mongoose.Schema({
+  id: String, name: String, email: String, role: String, hireDate: String, status: String
+});
+const SaleSchema = new mongoose.Schema({
+  id: String, invoiceNumber: String, date: String, cashierId: String, cashierName: String, customerId: String, customerName: String,
+  items: Array, subtotal: Number, discount: Number, tax: Number, totalAmount: Number, paymentMethod: String
+});
+const AttendanceSchema = new mongoose.Schema({
+  id: String, employeeId: String, employeeName: String, date: String, clockIn: String, clockOut: String, status: String
+});
+const InventoryLogSchema = new mongoose.Schema({
+  id: String, productId: String, productName: String, type: String, quantity: Number, reason: String, date: String, user: String
+});
+
+const MongoUser = mongoose.models.User || mongoose.model('User', UserSchema);
+const MongoProduct = mongoose.models.Product || mongoose.model('Product', ProductSchema);
+const MongoCustomer = mongoose.models.Customer || mongoose.model('Customer', CustomerSchema);
+const MongoEmployee = mongoose.models.Employee || mongoose.model('Employee', EmployeeSchema);
+const MongoSale = mongoose.models.Sale || mongoose.model('Sale', SaleSchema);
+const MongoAttendance = mongoose.models.Attendance || mongoose.model('Attendance', AttendanceSchema);
+const MongoInventoryLog = mongoose.models.InventoryLog || mongoose.model('InventoryLog', InventoryLogSchema);
+
+const seedMongoDb = async () => {
+  if (!(await MongoUser.exists())) await MongoUser.insertMany(DEFAULT_USERS);
+  if (!(await MongoProduct.exists())) await MongoProduct.insertMany(DEFAULT_PRODUCTS);
+  if (!(await MongoCustomer.exists())) await MongoCustomer.insertMany(DEFAULT_CUSTOMERS);
+  if (!(await MongoEmployee.exists())) await MongoEmployee.insertMany(DEFAULT_EMPLOYEES);
+  if (!(await MongoSale.exists())) await MongoSale.insertMany(DEFAULT_SALES);
+  if (!(await MongoAttendance.exists())) await MongoAttendance.insertMany(DEFAULT_ATTENDANCE);
+  if (!(await MongoInventoryLog.exists())) await MongoInventoryLog.insertMany(DEFAULT_INVENTORY_LOGS);
+  console.log("MongoDB collections synced and seeded.");
+};
+
+// Generic DB Access Wrapper
+export const db = {
+  // Authentication
+  async verifyUser(email, password) {
+    if (isMongoConnected) {
+      const user = await MongoUser.findOne({ email, password });
+      return user ? user.toObject() : null;
+    } else {
+      const users = readJson('users', DEFAULT_USERS);
+      const user = users.find(u => u.email === email && u.password === password);
+      return user || null;
+    }
+  },
+
+  // Products CRUD
+  async getProducts() {
+    if (isMongoConnected) {
+      return await MongoProduct.find({});
+    } else {
+      return readJson('products', DEFAULT_PRODUCTS);
+    }
+  },
+
+  async addProduct(productData) {
+    const id = 'p' + Date.now();
+    const newProduct = { id, ...productData };
+    if (isMongoConnected) {
+      const doc = new MongoProduct(newProduct);
+      await doc.save();
+      return doc.toObject();
+    } else {
+      const products = readJson('products', DEFAULT_PRODUCTS);
+      products.push(newProduct);
+      writeJson('products', products);
+      return newProduct;
+    }
+  },
+
+  async updateProduct(id, productData) {
+    if (isMongoConnected) {
+      const doc = await MongoProduct.findOneAndUpdate({ id }, { $set: productData }, { new: true });
+      return doc ? doc.toObject() : null;
+    } else {
+      const products = readJson('products', DEFAULT_PRODUCTS);
+      const idx = products.findIndex(p => p.id === id);
+      if (idx !== -1) {
+        products[idx] = { ...products[idx], ...productData };
+        writeJson('products', products);
+        return products[idx];
+      }
+      return null;
+    }
+  },
+
+  async deleteProduct(id) {
+    if (isMongoConnected) {
+      const res = await MongoProduct.deleteOne({ id });
+      return res.deletedCount > 0;
+    } else {
+      const products = readJson('products', DEFAULT_PRODUCTS);
+      const filtered = products.filter(p => p.id !== id);
+      if (products.length !== filtered.length) {
+        writeJson('products', filtered);
+        return true;
+      }
+      return false;
+    }
+  },
+
+  // Customers CRUD
+  async getCustomers() {
+    if (isMongoConnected) {
+      return await MongoCustomer.find({});
+    } else {
+      return readJson('customers', DEFAULT_CUSTOMERS);
+    }
+  },
+
+  async addCustomer(customerData) {
+    const id = 'c' + Date.now();
+    const newCustomer = { id, loyaltyPoints: 0, tier: "Bronze", ...customerData };
+    if (isMongoConnected) {
+      const doc = new MongoCustomer(newCustomer);
+      await doc.save();
+      return doc.toObject();
+    } else {
+      const customers = readJson('customers', DEFAULT_CUSTOMERS);
+      customers.push(newCustomer);
+      writeJson('customers', customers);
+      return newCustomer;
+    }
+  },
+
+  async updateCustomerPoints(id, pointsToAdd) {
+    if (isMongoConnected) {
+      const customer = await MongoCustomer.findOne({ id });
+      if (customer) {
+        customer.loyaltyPoints += pointsToAdd;
+        // recalculate tier
+        if (customer.loyaltyPoints >= 300) customer.tier = "Gold";
+        else if (customer.loyaltyPoints >= 100) customer.tier = "Silver";
+        else customer.tier = "Bronze";
+        await customer.save();
+        return customer.toObject();
+      }
+      return null;
+    } else {
+      const customers = readJson('customers', DEFAULT_CUSTOMERS);
+      const idx = customers.findIndex(c => c.id === id);
+      if (idx !== -1) {
+        customers[idx].loyaltyPoints += pointsToAdd;
+        if (customers[idx].loyaltyPoints >= 300) customers[idx].tier = "Gold";
+        else if (customers[idx].loyaltyPoints >= 100) customers[idx].tier = "Silver";
+        else customers[idx].tier = "Bronze";
+        writeJson('customers', customers);
+        return customers[idx];
+      }
+      return null;
+    }
+  },
+
+  // Sales Transactions
+  async getSales() {
+    if (isMongoConnected) {
+      return await MongoSale.find({});
+    } else {
+      return readJson('sales', DEFAULT_SALES);
+    }
+  },
+
+  async addSale(saleData) {
+    const id = 's' + Date.now();
+    const invoiceNumber = `INV-2026-${String(Date.now()).slice(-4)}`;
+    const newSale = { id, invoiceNumber, date: new Date().toISOString(), ...saleData };
+    
+    if (isMongoConnected) {
+      const doc = new MongoSale(newSale);
+      await doc.save();
+    } else {
+      const sales = readJson('sales', DEFAULT_SALES);
+      sales.push(newSale);
+      writeJson('sales', sales);
+    }
+
+    // Update product quantities and record inventory logs
+    for (const item of newSale.items) {
+      // Get current product quantity
+      let curQty = 0;
+      if (isMongoConnected) {
+        const prod = await MongoProduct.findOne({ id: item.id });
+        if (prod) {
+          curQty = Math.max(0, prod.quantity - item.quantity);
+          await MongoProduct.updateOne({ id: item.id }, { $set: { quantity: curQty } });
+        }
+      } else {
+        const products = readJson('products', DEFAULT_PRODUCTS);
+        const idx = products.findIndex(p => p.id === item.id);
+        if (idx !== -1) {
+          products[idx].quantity = Math.max(0, products[idx].quantity - item.quantity);
+          curQty = products[idx].quantity;
+          writeJson('products', products);
+        }
+      }
+
+      // Log Inventory Transaction
+      await this.addInventoryLog({
+        productId: item.id,
+        productName: item.name,
+        type: 'Stock-Out',
+        quantity: item.quantity,
+        reason: `Customer Sale ${invoiceNumber}`,
+        user: newSale.cashierName
+      });
+    }
+
+    // Update customer loyalty points if registered customer
+    if (newSale.customerId) {
+      // Award 1 loyalty point per $10 spent
+      const pointsEarned = Math.floor(newSale.totalAmount / 10);
+      if (pointsEarned > 0) {
+        await this.updateCustomerPoints(newSale.customerId, pointsEarned);
+      }
+    }
+
+    return newSale;
+  },
+
+  // Employees CRUD & Performance
+  async getEmployees() {
+    if (isMongoConnected) {
+      return await MongoEmployee.find({});
+    } else {
+      return readJson('employees', DEFAULT_EMPLOYEES);
+    }
+  },
+
+  async addEmployee(employeeData) {
+    const id = 'u' + Date.now();
+    const newEmp = { id, hireDate: new Date().toISOString().split('T')[0], status: "Active", ...employeeData };
+    
+    // Also create matching login credentials
+    const loginUser = {
+      id,
+      name: employeeData.name,
+      email: employeeData.email,
+      password: employeeData.password || `${employeeData.role}123`,
+      role: employeeData.role
+    };
+
+    if (isMongoConnected) {
+      const doc = new MongoEmployee(newEmp);
+      await doc.save();
+      const loginDoc = new MongoUser(loginUser);
+      await loginDoc.save();
+      return doc.toObject();
+    } else {
+      const employees = readJson('employees', DEFAULT_EMPLOYEES);
+      employees.push(newEmp);
+      writeJson('employees', employees);
+
+      const users = readJson('users', DEFAULT_USERS);
+      users.push(loginUser);
+      writeJson('users', users);
+
+      return newEmp;
+    }
+  },
+
+  // Attendance CRUD
+  async getAttendance() {
+    if (isMongoConnected) {
+      return await MongoAttendance.find({});
+    } else {
+      return readJson('attendance', DEFAULT_ATTENDANCE);
+    }
+  },
+
+  async clockInEmployee(employeeId, employeeName) {
+    const id = 'a' + Date.now();
+    const today = new Date().toISOString().split('T')[0];
+    const nowTime = new Date().toTimeString().split(' ')[0];
+    const record = { id, employeeId, employeeName, date: today, clockIn: nowTime, clockOut: null, status: "Present" };
+    
+    if (isMongoConnected) {
+      const doc = new MongoAttendance(record);
+      await doc.save();
+      return doc.toObject();
+    } else {
+      const attendance = readJson('attendance', DEFAULT_ATTENDANCE);
+      attendance.push(record);
+      writeJson('attendance', attendance);
+      return record;
+    }
+  },
+
+  async clockOutEmployee(employeeId) {
+    const today = new Date().toISOString().split('T')[0];
+    const nowTime = new Date().toTimeString().split(' ')[0];
+
+    if (isMongoConnected) {
+      const record = await MongoAttendance.findOneAndUpdate(
+        { employeeId, date: today, clockOut: null },
+        { $set: { clockOut: nowTime } },
+        { new: true }
+      );
+      return record ? record.toObject() : null;
+    } else {
+      const attendance = readJson('attendance', DEFAULT_ATTENDANCE);
+      const idx = attendance.findIndex(a => a.employeeId === employeeId && a.date === today && a.clockOut === null);
+      if (idx !== -1) {
+        attendance[idx].clockOut = nowTime;
+        writeJson('attendance', attendance);
+        return attendance[idx];
+      }
+      return null;
+    }
+  },
+
+  // Inventory Logs CRUD
+  async getInventoryLogs() {
+    if (isMongoConnected) {
+      return await MongoInventoryLog.find({});
+    } else {
+      return readJson('inventory_logs', DEFAULT_INVENTORY_LOGS);
+    }
+  },
+
+  async addInventoryLog(logData) {
+    const id = 'l' + Date.now();
+    const newLog = { id, date: new Date().toISOString(), ...logData };
+    if (isMongoConnected) {
+      const doc = new MongoInventoryLog(newLog);
+      await doc.save();
+      return doc.toObject();
+    } else {
+      const logs = readJson('inventory_logs', DEFAULT_INVENTORY_LOGS);
+      logs.push(newLog);
+      writeJson('inventory_logs', logs);
+      return newLog;
+    }
+  }
+};

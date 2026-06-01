@@ -1,0 +1,62 @@
+[
+  {
+    "id": "l1",
+    "productId": "p1",
+    "productName": "Chanel No. 5",
+    "type": "Stock-In",
+    "quantity": 10,
+    "reason": "New delivery from supplier",
+    "date": "2026-05-15T09:00:00.000Z",
+    "user": "Bob Jones"
+  },
+  {
+    "id": "l2",
+    "productId": "p1",
+    "productName": "Chanel No. 5",
+    "type": "Stock-Out",
+    "quantity": 1,
+    "reason": "Customer Sale INV-2026-0001",
+    "date": "2026-05-10T14:30:00.000Z",
+    "user": "John Smith"
+  },
+  {
+    "id": "l3",
+    "productId": "p4",
+    "productName": "Sandalwood Essence",
+    "type": "Stock-Out",
+    "quantity": 2,
+    "reason": "Customer Sale INV-2026-0001",
+    "date": "2026-05-10T14:30:00.000Z",
+    "user": "John Smith"
+  },
+  {
+    "id": "l4",
+    "productId": "p3",
+    "productName": "Dior Sauvage",
+    "type": "Stock-Out",
+    "quantity": 2,
+    "reason": "Customer Sale INV-2026-0002",
+    "date": "2026-05-20T10:15:00.000Z",
+    "user": "John Smith"
+  },
+  {
+    "id": "l5",
+    "productId": "p2",
+    "productName": "Bleu de Chanel",
+    "type": "Stock-Out",
+    "quantity": 1,
+    "reason": "Customer Sale INV-2026-05-28-01",
+    "date": "2026-05-28T16:45:00.000Z",
+    "user": "John Smith"
+  },
+  {
+    "id": "l1780084253899",
+    "date": "2026-05-29T19:50:53.899Z",
+    "productId": "p3",
+    "productName": "Dior Sauvage",
+    "type": "Stock-Out",
+    "quantity": 1,
+    "reason": "Customer Sale INV-2026-3848",
+    "user": "System Admin"
+  }
+]
